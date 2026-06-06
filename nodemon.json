@@ -1,0 +1,9 @@
+{
+  "watch": ["src"],
+  "ext": "js,json",
+  "ignore": ["node_modules", "tests", "uploads", "outputs", "dist"],
+  "delay": 500,
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

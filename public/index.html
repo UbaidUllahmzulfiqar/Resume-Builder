@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-powered Resume Builder — Create, enhance, and export professional ATS-optimized resumes with one click." />
+  <title>AI Resume Builder — Create Professional Resumes in Minutes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>" />
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!--  NAVBAR                                                            -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+      <a href="/" class="navbar__brand">
+        <span class="navbar__logo">📄</span>
+        <span class="navbar__title">Resume<span>AI</span></span>
+      </a>
+      <div class="navbar__actions">
+        <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">🌙</button>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!--  MAIN CONTENT: Form Panel + Preview Panel                          -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <main class="main-content">
+
+      <!-- ─── FORM PANEL ─────────────────────────────────────────────── -->
+      <div class="form-panel" id="form-panel">
+
+        <!-- Step Indicator -->
+        <div class="step-indicator" id="step-indicator">
+          <div class="step-item">
+            <div class="step-circle active" data-step="1" onclick="goToStep(1)">1</div>
+          </div>
+          <div class="step-line" id="line-1-2"></div>
+          <div class="step-item">
+            <div class="step-circle" data-step="2" onclick="goToStep(2)">2</div>
+          </div>
+          <div class="step-line" id="line-2-3"></div>
+          <div class="step-item">
+            <div class="step-circle" data-step="3" onclick="goToStep(3)">3</div>
+          </div>
+          <div class="step-line" id="line-3-4"></div>
+          <div class="step-item">
+            <div class="step-circle" data-step="4" onclick="goToStep(4)">4</div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!--  STEP 1 — Personal Info                                    -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <section class="form-section active" id="step-1">
+          <h2 class="section-title">Personal Information</h2>
+          <p class="section-subtitle">Let's start with your basic details.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-name">Full Name</label>
+              <input type="text" id="input-name" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="input-jobtitle">Target Job Title</label>
+              <input type="text" id="input-jobtitle" placeholder="Senior Software Engineer" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-email">Email Address</label>
+              <input type="email" id="input-email" placeholder="john@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="input-phone">Phone Number</label>
+              <input type="tel" id="input-phone" placeholder="+1 (555) 123-4567" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-summary">Professional Summary</label>
+            <textarea id="input-summary" rows="4" placeholder="Write a brief summary of your professional background, key achievements, and career goals..."></textarea>
+          </div>
+
+          <div class="form-nav">
+            <div></div>
+            <button class="btn btn-primary" onclick="goToStep(2)">Next: Experience →</button>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!--  STEP 2 — Experience                                       -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <section class="form-section" id="step-2">
+          <h2 class="section-title">Work Experience</h2>
+          <p class="section-subtitle">Add your professional experience (most recent first).</p>
+
+          <div class="dynamic-list" id="experience-list">
+            <!-- Dynamic experience cards rendered by JS -->
+          </div>
+
+          <button class="btn-add" id="btn-add-experience" onclick="addExperience()">
+            <span>＋</span> Add Experience
+          </button>
+
+          <div class="form-nav">
+            <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+            <button class="btn btn-primary" onclick="goToStep(3)">Next: Skills →</button>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!--  STEP 3 — Skills & Education                               -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <section class="form-section" id="step-3">
+          <h2 class="section-title">Skills & Education</h2>
+          <p class="section-subtitle">Highlight your expertise and academic background.</p>
+
+          <!-- Skills -->
+          <div class="form-group">
+            <label>Skills</label>
+            <div class="skills-input-area">
+              <input type="text" id="input-skill" placeholder="Type a skill and press Add" onkeydown="if(event.key==='Enter'){event.preventDefault();addSkill()}" />
+              <button class="btn-add-skill" onclick="addSkill()">Add</button>
+            </div>
+            <div class="skills-tags" id="skills-tags"></div>
+          </div>
+
+          <!-- Education -->
+          <h3 style="font-size:16px;font-weight:600;margin:24px 0 12px;color:var(--text-primary);">Education</h3>
+          <div class="dynamic-list" id="education-list"></div>
+          <button class="btn-add" onclick="addEducation()">
+            <span>＋</span> Add Education
+          </button>
+
+          <div class="form-nav">
+            <button class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+            <button class="btn btn-primary" onclick="goToStep(4)">Next: Review →</button>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!--  STEP 4 — Review & Export                                  -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <section class="form-section" id="step-4">
+          <h2 class="section-title">Review & Export</h2>
+          <p class="section-subtitle">Choose a template, enhance with AI, and download your resume.</p>
+
+          <!-- Template Switcher -->
+          <div class="template-switcher" id="template-switcher">
+            <div class="template-card selected" data-template="modern" onclick="selectTemplate('modern')">
+              <div class="template-card__preview" style="background:linear-gradient(135deg,#1B2A4A,#2D4A7A);">📄</div>
+              <div class="template-card__name">Modern</div>
+              <div class="template-card__desc">Navy & gold accents</div>
+            </div>
+            <div class="template-card" data-template="classic" onclick="selectTemplate('classic')">
+              <div class="template-card__preview" style="background:linear-gradient(135deg,#1A1A2E,#16213E);">📋</div>
+              <div class="template-card__name">Classic</div>
+              <div class="template-card__desc">Traditional professional</div>
+            </div>
+            <div class="template-card" data-template="minimal" onclick="selectTemplate('minimal')">
+              <div class="template-card__preview" style="background:linear-gradient(135deg,#555,#999);">📝</div>
+              <div class="template-card__name">Minimal</div>
+              <div class="template-card__desc">Clean grayscale</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-bar">
+            <button class="btn btn-accent" id="btn-enhance" onclick="enhanceWithAI()">
+              ✨ Enhance with AI
+            </button>
+            <button class="btn btn-success" id="btn-score" onclick="getATSScore()">
+              📊 Check ATS Score
+            </button>
+            <button class="btn btn-primary" id="btn-download" onclick="downloadPDF()">
+              📥 Download PDF
+            </button>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn btn-secondary" onclick="goToStep(3)">← Back</button>
+            <div></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ─── PREVIEW PANEL ──────────────────────────────────────────── -->
+      <div class="preview-panel" id="preview-panel">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;color:var(--text-primary);">Live Preview</h3>
+
+        <div class="preview-container" id="preview-container">
+          <!-- Resume Header -->
+          <div class="preview-header" id="preview-header">
+            <div class="preview-name" id="preview-name">Your Name</div>
+            <div class="preview-jobtitle" id="preview-jobtitle">Professional Title</div>
+            <div class="preview-contact" id="preview-contact">
+              <span>📧 email@example.com</span>
+              <span>📞 (555) 123-4567</span>
+            </div>
+          </div>
+
+          <!-- Resume Body -->
+          <div class="preview-body">
+            <div class="preview-main" id="preview-main">
+              <!-- Summary -->
+              <div class="preview-section" id="preview-summary-section" style="display:none;">
+                <div class="preview-section-title">Professional Summary</div>
+                <p id="preview-summary"></p>
+              </div>
+
+              <!-- Experience -->
+              <div class="preview-section" id="preview-experience-section" style="display:none;">
+                <div class="preview-section-title">Experience</div>
+                <div id="preview-experience"></div>
+              </div>
+            </div>
+
+            <div class="preview-sidebar" id="preview-sidebar">
+              <!-- Skills -->
+              <div class="preview-section" id="preview-skills-section" style="display:none;">
+                <div class="preview-section-title">Skills</div>
+                <div id="preview-skills"></div>
+              </div>
+
+              <!-- Education -->
+              <div class="preview-section" id="preview-education-section" style="display:none;">
+                <div class="preview-section-title">Education</div>
+                <div id="preview-education"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATS Score Widget (hidden until scored) -->
+        <div class="ats-widget" id="ats-widget" style="display:none;">
+          <div class="ats-widget__title">📊 ATS Compatibility Score</div>
+          <div class="ats-score-ring">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle class="bg" cx="60" cy="60" r="52" />
+              <circle class="progress" id="ats-ring-progress" cx="60" cy="60" r="52"
+                stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke="var(--color-success)" />
+            </svg>
+            <div class="ats-score-value" id="ats-score-value">—</div>
+          </div>
+          <div class="ats-breakdown" id="ats-breakdown"></div>
+          <div class="ats-tips" id="ats-tips"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
