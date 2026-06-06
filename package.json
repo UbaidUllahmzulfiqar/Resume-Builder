@@ -1,5 +1,5 @@
 {
-  "name": "ai-resume-builder",
+  "name": "resume-builder",
   "version": "1.0.0",
   "description": "AI-powered Resume Builder — Generate, enhance, and export professional resumes with ATS optimization",
   "main": "src/server.js",
@@ -17,10 +17,10 @@
     "pdf",
     "express"
   ],
-  "author": "Your Name <you@example.com>",
+  "author": "UbaidUllahmzulfiqar",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/ai-resume-builder.git"
+    "url": "https://github.com/UbaidUllahmzulfiqar/Resume-Builder.git"
   },
   "license": "MIT",
   "dependencies": {
