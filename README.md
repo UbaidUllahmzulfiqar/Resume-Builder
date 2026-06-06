@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📄 AI Resume Builder
+# 📄 Resume-Builder
 
 ![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)
@@ -32,16 +32,16 @@
 
 ## 🛠 Tech Stack
 
-| Layer | Technology |
-|---|---|
-| **Runtime** | Node.js 18+ |
-| **Server** | Express.js 4.x |
-| **AI** | OpenAI SDK (with mock fallback) |
-| **PDF** | PDFKit |
+| Layer        | Technology                       |
+| ------------ | -------------------------------- |
+| **Runtime**  | Node.js 18+                      |
+| **Server**   | Express.js 4.x                   |
+| **AI**       | OpenAI SDK (with mock fallback)  |
+| **PDF**      | PDFKit                           |
 | **Security** | Helmet, express-rate-limit, CORS |
-| **Logging** | Morgan |
-| **Testing** | Jest, Supertest |
-| **Frontend** | Vanilla HTML, CSS, JavaScript |
+| **Logging**  | Morgan                           |
+| **Testing**  | Jest, Supertest                  |
+| **Frontend** | Vanilla HTML, CSS, JavaScript    |
 
 ---
 
@@ -56,8 +56,8 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/ai-resume-builder.git
-cd ai-resume-builder
+git clone https://github.com/UbaidUllahmzulfiqar/Resume-Builder.git
+cd Resume-Builder
 
 # 2. Install dependencies
 npm install
@@ -83,13 +83,13 @@ npm test
 
 ## 📡 API Reference
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/health` | Health check |
-| `POST` | `/api/resume/generate` | AI-enhanced resume generation |
-| `POST` | `/api/resume/export/pdf` | Generate & download PDF |
-| `POST` | `/api/resume/score` | ATS compatibility scoring |
-| `GET` | `/api/resume/templates` | List available templates |
+| Method | Endpoint                 | Description                   |
+| ------ | ------------------------ | ----------------------------- |
+| `GET`  | `/health`                | Health check                  |
+| `POST` | `/api/resume/generate`   | AI-enhanced resume generation |
+| `POST` | `/api/resume/export/pdf` | Generate & download PDF       |
+| `POST` | `/api/resume/score`      | ATS compatibility scoring     |
+| `GET`  | `/api/resume/templates`  | List available templates      |
 
 > 📖 Full request/response examples: [docs/API.md](./docs/API.md)
 
@@ -98,11 +98,11 @@ npm test
 ## 📁 Folder Structure
 
 ```
-ai-resume-builder/
+Resume-Builder/
 ├── src/
 │   ├── server.js          # Express app entry point
 │   ├── routes.js          # API route definitions
-│   ├── ai.js              # AI service (OpenAI + fallback)
++│   ├── ai.js              # AI service (OpenAI + fallback)
 │   └── pdfGenerator.js    # PDF creation with PDFKit
 ├── public/
 │   ├── index.html         # Single-page frontend
